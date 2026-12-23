@@ -6,10 +6,11 @@ services:
     environment:
       - SERVICES=dynamodb
       - AWS_DEFAULT_REGION=us-east-1
+      - TABLE_NAME=usage-events
     volumes:
       - ./infra/localstack/init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "awslocal dynamodb describe-table --table-name usage-events >/dev/null 2>&1"]
+      test: ["CMD-SHELL", "awslocal dynamodb describe-table --table-name $$TABLE_NAME >/dev/null 2>&1"]
       interval: 5s
       timeout: 5s
       retries: 20

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-TABLE_NAME="${DYNAMODB_TABLE:-usage-events}"
+TABLE_NAME="${TABLE_NAME:-usage-events}"
 REGION="${AWS_DEFAULT_REGION:-us-east-1}"
 
 echo "Criando tabela ${TABLE_NAME}..."
