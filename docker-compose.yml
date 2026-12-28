@@ -30,3 +30,10 @@ services:
     depends_on:
       localstack:
         condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
