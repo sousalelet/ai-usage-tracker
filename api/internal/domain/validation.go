@@ -65,6 +65,8 @@ func ParseAndValidateEvent(body []byte, now time.Time) (Event, []FieldError) {
 		errs = append(errs, FieldError{Field: "quantity", Message: "deve ser um número"})
 	} else if n <= 0 {
 		errs = append(errs, FieldError{Field: "quantity", Message: "deve ser maior que 0"})
+	} else if n > 1e12 {
+		errs = append(errs, FieldError{Field: "quantity", Message: "é grande demais"})
 	} else {
 		ev.Quantity = n
 	}
@@ -76,6 +78,8 @@ func ParseAndValidateEvent(body []byte, now time.Time) (Event, []FieldError) {
 		errs = append(errs, FieldError{Field: "cost_usd", Message: "deve ser um número"})
 	} else if n < 0 {
 		errs = append(errs, FieldError{Field: "cost_usd", Message: "deve ser maior ou igual a 0"})
+	} else if n > 1e9 {
+		errs = append(errs, FieldError{Field: "cost_usd", Message: "é grande demais"})
 	} else {
 		ev.CostUSD = n
 	}

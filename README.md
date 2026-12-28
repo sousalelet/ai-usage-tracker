@@ -44,7 +44,7 @@ Status: `201` criado, `400` inválido (todos os erros), `404` developer sem dado
 - `net/http` da biblioteca padrão: as rotas são poucas.
 - Somas em milionésimos inteiros para não acumular erro de ponto flutuante.
 - Meses e datas em UTC.
-- Mês sem uso de uma pessoa conhecida: `200` zerado e `last_activity: null`. Pessoa sem nenhum evento: `404`.
+- Mês sem uso de uma pessoa conhecida: `200` zerado e `last_activity: ""`. Pessoa sem nenhum evento: `404`.
 - `/api` via proxy (nginx no Docker, `ng serve` em desenvolvimento), sem CORS.
 - LocalStack fixado em `4.14.0`: versões novas exigem token, o que quebraria o "um único comando". Essa versão não recebe mais atualizações; serve apenas para uso local.
 
