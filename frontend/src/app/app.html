@@ -1,0 +1,63 @@
+<main>
+  <h1>AI Usage Tracker</h1>
+
+  <form (submit)="$event.preventDefault(); search(dev.value, month.value)">
+    <label>Developer ID <input #dev placeholder="dev-123" required /></label>
+    <label>Mês <input #month type="month" [value]="currentMonth" /></label>
+    <button type="submit">Consultar</button>
+  </form>
+
+  @switch (status()) {
+    @case ('idle') { <p>Informe um developer_id para consultar o consumo.</p> }
+    @case ('loading') { <p role="status">Carregando…</p> }
+    @case ('empty') { <p>Nenhum consumo encontrado para essa pessoa.</p> }
+    @case ('error') { <p role="alert" class="error">Não foi possível carregar os dados. Tente novamente.</p> }
+    @case ('ready') {
+      @if (summary(); as s) {
+        <section class="cards">
+          <article><h2>Custo total</h2><strong>US$ {{ s.total_cost_usd | number: '1.2-2' }}</strong></article>
+          <article><h2>Eventos</h2><strong>{{ s.total_events }}</strong></article>
+          <article>
+            <h2>Última atividade no mês (UTC)</h2>
+            <strong>{{ s.last_activity ? (s.last_activity | date: 'dd/MM/yyyy HH:mm' : 'UTC') : '—' }}</strong>
+          </article>
+        </section>
+
+        <h2>Por ferramenta ({{ s.month }})</h2>
+        @if (s.total_events === 0) {
+          <p>Sem consumo neste mês.</p>
+        } @else {
+          <table>
+            <thead><tr><th>Ferramenta</th><th>Quantidade</th><th>Custo (US$)</th><th>Eventos</th></tr></thead>
+            <tbody>
+              @for (tool of tools; track tool) {
+                <tr>
+                  <td>{{ tool }}</td>
+                  <td>{{ s.by_tool[tool].quantity | number }} {{ units[tool] }}</td>
+                  <td>{{ s.by_tool[tool].cost_usd | number: '1.2-2' }}</td>
+                  <td>{{ s.by_tool[tool].events }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      }
+
+      <h2>Eventos mais recentes (todos os meses)</h2>
+      <ul>
+        @for (e of events(); track e.event_id) {
+          <li>
+            {{ e.timestamp | date: 'dd/MM/yyyy HH:mm' : 'UTC' }} · {{ e.tool }} ·
+            {{ e.quantity | number }} {{ units[e.tool] }} · US$ {{ e.cost_usd | number: '1.2-2' }}
+          </li>
+        }
+      </ul>
+      @if (moreFailed()) { <p role="alert" class="error">Falha ao carregar mais.</p> }
+      @if (nextToken()) {
+        <button type="button" (click)="loadMore()" [disabled]="loadingMore()">
+          {{ loadingMore() ? 'Carregando…' : 'Carregar mais' }}
+        </button>
+      }
+    }
+  }
+</main>
